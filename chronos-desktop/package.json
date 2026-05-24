@@ -1,0 +1,63 @@
+{
+  "name": "chronos",
+  "version": "1.0.0",
+  "description": "Chronos — Personal Operating Workspace",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64",
+    "build:dir": "electron-builder --win --x64 --dir"
+  },
+  "build": {
+    "appId": "com.chronos.app",
+    "productName": "Chronos",
+    "copyright": "Chronos Personal Workspace",
+    "asar": true,
+    "asarUnpack": [
+      "app/**/*",
+      "php/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Chronos",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false
+    },
+    "extraResources": [
+      {
+        "from": "php",
+        "to": "php",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "app",
+        "to": "app",
+        "filter": ["**/*"]
+      }
+    ],
+    "files": [
+      "main.js",
+      "loading.html",
+      "preload.js",
+      "package.json"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  }
+}
