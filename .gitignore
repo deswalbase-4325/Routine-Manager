@@ -1,0 +1,9 @@
+node_modules/
+dist/
+php/
+*.db
+*.db-wal
+*.db-shm
+.env
+app/.env
+npm-debug.log*
